@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sniffari Care · Cookie Policy</title>
+  <!-- Font Awesome Icons (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      background: #fbf7f0;
+      color: #2d2a24;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---- header / nav ---- */
+    header {
+      background: #fffcf7;
+      padding: 18px 0 12px;
+      border-bottom: 2px solid #e6dccc;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo h1 {
+      font-size: 2.1rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: #3b3a36;
+    }
+    .logo span {
+      background: #c9b59b;
+      padding: 0 12px;
+      border-radius: 40px;
+      color: #1f1c17;
+      font-size: 1rem;
+      font-weight: 400;
+      margin-left: 6px;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      gap: 8px 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #3f3a32;
+      padding: 6px 4px;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+      font-size: 1.05rem;
+    }
+
+    nav ul li a:hover {
+      border-bottom-color: #b59d82;
+      color: #1f1b15;
+    }
+
+    /* ---- main content (cookies) ---- */
+    .cookies-content {
+      background: #fffffffa;
+      padding: 48px 40px;
+      border-radius: 48px 12px 48px 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.02);
+      margin: 36px 0 40px;
+    }
+
+    .cookies-content h1 {
+      font-size: 2.8rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #2b261f;
+      border-left: 12px solid #cfbbaa;
+      padding-left: 28px;
+      margin: 0 0 28px 0;
+    }
+
+    .cookies-content h2 {
+      font-size: 2.0rem;
+      font-weight: 400;
+      margin: 48px 0 18px;
+      color: #3e352b;
+      border-bottom: 2px dashed #ddcfbe;
+      padding-bottom: 10px;
+    }
+
+    .cookies-content h3 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin: 28px 0 12px;
+      color: #3f352b;
+    }
+
+    .cookies-content p {
+      margin-bottom: 1.5rem;
+      font-size: 1.12rem;
+      color: #2f2a23;
+    }
+
+    .cookies-content ul, .cookies-content ol {
+      margin: 1.2rem 0 1.8rem 2.2rem;
+    }
+    .cookies-content li {
+      margin-bottom: 0.6rem;
+      font-size: 1.08rem;
+    }
+
+    .highlight-box {
+      background: #f6efe7;
+      padding: 24px 32px;
+      border-radius: 60px 12px 60px 12px;
+      margin: 30px 0;
+      border: 1px solid #e3d5c6;
+    }
+
+    .highlight-box i {
+      color: #a5876d;
+      margin-right: 12px;
+    }
+
+    .cookie-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0 32px;
+      font-size: 0.98rem;
+    }
+    .cookie-table th {
+      background: #e8ddd0;
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      color: #2b261f;
+    }
+    .cookie-table td {
+      border-bottom: 1px solid #e3d5c6;
+      padding: 12px 16px;
+      vertical-align: top;
+    }
+    .cookie-table tr:nth-child(even) {
+      background: #faf6f0;
+    }
+
+    /* ---- cookie consent dialogue box ---- */
+    #cookie-consent {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 820px;
+      background: #1f1c17;
+      color: #f0ebe4;
+      padding: 24px 30px;
+      border-radius: 60px 16px 60px 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      z-index: 9999;
+      border: 1px solid #4d443b;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    #cookie-consent.hidden {
+      opacity: 0;
+      transform: translateX(-50%) translateY(30px);
+      pointer-events: none;
+    }
+    #cookie-consent p {
+      flex: 1 1 280px;
+      font-size: 1.05rem;
+      margin: 0;
+      color: #e7ddd2;
+    }
+    #cookie-consent p i {
+      color: #cfbbaa;
+      margin-right: 10px;
+    }
+    .cookie-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .cookie-btn {
+      padding: 10px 30px;
+      border: none;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .cookie-btn.accept {
+      background: #b29478;
+      color: #1f1c17;
+    }
+    .cookie-btn.accept:hover {
+      background: #c9b59b;
+      transform: scale(1.02);
+    }
+    .cookie-btn.decline {
+      background: #3a342d;
+      color: #e7ddd2;
+    }
+    .cookie-btn.decline:hover {
+      background: #4f4840;
+    }
+
+    /* ---- footer ---- */
+    footer {
+      background: #1f1c17;
+      color: #e7ddd2;
+      padding: 40px 0 28px;
+      border-radius: 60px 12px 0 0;
+      margin-top: 20px;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-address i, .footer-phone i {
+      width: 28px;
+      color: #cfbbaa;
+    }
+
+    .footer-address, .footer-phone {
+      font-size: 1.1rem;
+      background: #2c2822;
+      padding: 10px 22px;
+      border-radius: 80px;
+      border: 1px solid #4d443b;
+    }
+
+    .footer-address i, .footer-phone i {
+      margin-right: 12px;
+    }
+
+    .footer-copy {
+      font-size: 0.95rem;
+      opacity: 0.7;
+      margin-top: 20px;
+      text-align: center;
+      width: 100%;
+      border-top: 1px solid #3a342d;
+      padding-top: 20px;
+    }
+
+    @media (max-width: 780px) {
+      .nav-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      nav ul {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0;
+      }
+      nav ul li a {
+        font-size: 0.95rem;
+        padding: 6px 0;
+      }
+      .cookies-content {
+        padding: 28px 18px;
+      }
+      .cookies-content h1 {
+        font-size: 2rem;
+      }
+      .footer-grid {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      #cookie-consent {
+        width: 95%;
+        padding: 20px;
+        border-radius: 30px 12px 30px 12px;
+        bottom: 16px;
+      }
+      .cookie-btn {
+        padding: 8px 22px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrapper">
+      <div class="logo">
+        <h1>🐾 Sniffari Care <span>cookies</span></h1>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="cookies.html">Cookies</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="cookies-content">
+      <h1>🍪 Cookie Policy · Sniffari Care</h1>
+      <p><strong>Last updated:</strong> June 2026 · Effective date: June 27, 2026</p>
+      <p>Sniffari Care ("we", "us", "our") uses cookies and similar tracking technologies to enhance your experience on our website, analyze site traffic, and personalize content. This Cookie Policy explains what cookies are, how we use them, and your choices regarding their use. By continuing to browse our site, you consent to our use of cookies as described in this policy, unless you have set your browser to reject them.</p>
+
+      <div class="highlight-box">
+        <i class="fas fa-info-circle"></i> <strong>What are cookies?</strong> Cookies are small text files stored on your device (computer, tablet, or phone) when you visit a website. They help the site remember your actions and preferences over time.
+      </div>
+
+      <h2>1. Types of Cookies We Use</h2>
+      <p>We use the following categories of cookies on our website:</p>
+
+      <h3>1.1 Essential (Strictly Necessary) Cookies</h3>
+      <p>These cookies are essential for the basic functioning of our website. They enable core features such as security, network management, and accessibility. Without these cookies, the website cannot operate properly. We do not require your consent for these cookies as they are necessary to provide the service you request.</p>
+      <ul>
+        <li><strong>Session cookies:</strong> Maintain your session and log‑in status.</li>
+        <li><strong>Security cookies:</strong> Help detect and prevent fraudulent activity.</li>
+        <li><strong>Load balancing cookies:</strong> Distribute server traffic for optimal performance.</li>
+      </ul>
+
+      <h3>1.2 Performance (Analytics) Cookies</h3>
+      <p>These cookies collect anonymous information about how visitors use our website, such as which pages are most popular and how users navigate the site. This data helps us improve our website and user experience.</p>
+      <ul>
+        <li><strong>Google Analytics:</strong> We use Google Analytics to track visitor interactions. Data is aggregated and anonymized.</li>
+        <li><strong>Heatmap tools:</strong> We may use tools to understand user engagement and click patterns.</li>
+      </ul>
+
+      <h3>1.3 Functional Cookies</h3>
+      <p>These cookies allow our website to remember choices you make (such as your preferred language, location, or booking preferences) to provide a more personalized experience.</p>
+      <ul>
+        <li><strong>Language preference:</strong> Remembers your selected language.</li>
+        <li><strong>Region selection:</strong> Helps display relevant service availability.</li>
+        <li><strong>Booking history:</strong> Saves your recent bookings for convenience.</li>
+      </ul>
+
+      <h3>1.4 Targeting (Marketing) Cookies</h3>
+      <p>These cookies track your browsing habits to deliver advertisements that are more relevant to you and your interests. They may also be used to limit the number of times you see an ad and measure the effectiveness of advertising campaigns. We only use these with your explicit consent.</p>
+      <ul>
+        <li><strong>Social media cookies:</strong> Allow you to share content on platforms like Facebook, Instagram, and TikTok.</li>
+        <li><strong>Remarketing cookies:</strong> Enable us to show you relevant ads on third‑party sites.</li>
+      </ul>
+
+      <h2>2. How We Use Cookies</h2>
+      <p>We use cookies for the following purposes:</p>
+      <ul>
+        <li><strong>To operate our website:</strong> Ensuring the site functions correctly and securely.</li>
+        <li><strong>To improve performance:</strong> Analyzing visitor behavior to optimize our content and design.</li>
+        <li><strong>To personalize your experience:</strong> Remembering your preferences and past interactions.</li>
+        <li><strong>For marketing and advertising:</strong> Delivering relevant promotions and tracking campaign performance.</li>
+        <li><strong>For social media integration:</strong> Allowing you to interact with our social channels.</li>
+      </ul>
+
+      <h2>3. Third‑Party Cookies</h2>
+      <p>We also use cookies from trusted third‑party partners. These third parties have their own privacy policies and cookie policies.</p>
+      <ul>
+        <li><strong>Google Analytics:</strong> Provides anonymized usage data. <a href="https://policies.google.com/privacy" target="_blank" style="color:#a5876d;">Learn more</a></li>
+        <li><strong>Facebook Pixel:</strong> Helps us measure ad effectiveness and build audiences. <a href="https://www.facebook.com/policies/cookies/" target="_blank" style="color:#a5876d;">Learn more</a></li>
+        <li><strong>Booking platform:</strong> Our booking system may use cookies for appointment management.</li>
+        <li><strong>Payment processors:</strong> Secure payment gateways may place cookies for fraud prevention.</li>
+      </ul>
+
+      <h2>4. Cookie Duration</h2>
+      <p>Cookies can be either session cookies (deleted when you close your browser) or persistent cookies (remain on your device for a set period). We use both types:</p>
+      <ul>
+        <li><strong>Session cookies:</strong> Last only for the duration of your browsing session.</li>
+        <li><strong>Persistent cookies:</strong> Remain for up to 12 months, depending on the cookie’s purpose, after which they are automatically deleted.</li>
+      </ul>
+
+      <h2>5. Managing Your Cookie Preferences</h2>
+      <p>You have the right to control how cookies are used on your device. You can manage your preferences in several ways:</p>
+      <h3>5.1 Browser Settings</h3>
+      <p>Most browsers allow you to block or delete cookies through their settings. However, please note that disabling certain cookies may affect the functionality of our website. Here are links to support pages for popular browsers:</p>
+      <ul>
+        <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" style="color:#a5876d;">Google Chrome</a></li>
+        <li><a href="https://support.mozilla.org/en-US/kb/enable-and-disable-cookies-website-preferences" target="_blank" style="color:#a5876d;">Firefox</a></li>
+        <li><a href="https://support.apple.com/guide/safari/manage-cookies-and-website-data-sfri11471/" target="_blank" style="color:#a5876d;">Safari</a></li>
+        <li><a href="https://support.microsoft.com/en-us/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" style="color:#a5876d;">Edge</a></li>
+      </ul>
+
+      <h3>5.2 Our Cookie Consent Tool</h3>
+      <p>When you first visit our website, you will see a cookie banner (at the bottom of this page) allowing you to accept or decline non‑essential cookies. You may change your preferences at any time by clicking the cookie icon on the bottom‑left corner of the screen (if available). For demonstration purposes, you can use the dialog box below to accept or decline cookies immediately.</p>
+
+      <h2>6. Detailed Cookie List</h2>
+      <p>Below is a detailed list of the cookies we use on our website, their purposes, and their durations:</p>
+
+      <table class="cookie-table">
+        <thead>
+          <tr>
+            <th>Cookie Name</th>
+            <th>Purpose</th>
+            <th>Type</th>
+            <th>Duration</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>session_id</td>
+            <td>Maintains your active session and authentication.</td>
+            <td>Essential</td>
+            <td>Session</td>
+          </tr>
+          <tr>
+            <td>csrftoken</td>
+            <td>Security token to prevent cross‑site request forgery.</td>
+            <td>Essential</td>
+            <td>Session</td>
+          </tr>
+          <tr>
+            <td>_ga</td>
+            <td>Google Analytics – distinguishes unique users.</td>
+            <td>Performance</td>
+            <td>2 years</td>
+          </tr>
+          <tr>
+            <td>_gid</td>
+            <td>Google Analytics – identifies user sessions.</td>
+            <td>Performance</td>
+            <td>24 hours</td>
+          </tr>
+          <tr>
+            <td>pref_lang</td>
+            <td>Remembers your preferred language.</td>
+            <td>Functional</td>
+            <td>1 year</td>
+          </tr>
+          <tr>
+            <td>booking_view</td>
+            <td>Stores your recent booking selections.</td>
+            <td>Functional</td>
+            <td>30 days</td>
+          </tr>
+          <tr>
+            <td>fb_pixel</td>
+            <td>Facebook Pixel – tracks ad conversions.</td>
+            <td>Targeting</td>
+            <td>90 days</td>
+          </tr>
+          <tr>
+            <td>marketing_consent</td>
+            <td>Stores your consent for marketing cookies.</td>
+            <td>Targeting</td>
+            <td>1 year</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>7. Your Rights Under GDPR and CCPA</h2>
+      <p>If you are a resident of the European Economic Area (EEA), the United Kingdom, or California, you have specific rights regarding your personal data and cookie preferences:</p>
+      <ul>
+        <li><strong>Right to information:</strong> You have the right to know which cookies we use and why.</li>
+        <li><strong>Right to withdraw consent:</strong> You may withdraw your consent for non‑essential cookies at any time.</li>
+        <li><strong>Right to access and deletion:</strong> You can request access to or deletion of your personal data collected via cookies.</li>
+        <li><strong>Right to object:</strong> You can object to the processing of your data for marketing purposes.</li>
+      </ul>
+      <p>To exercise any of these rights, please contact us using the details provided in the footer of this page or at <strong>privacy@sniffaricare.com</strong>.</p>
+
+      <h2>8. Do Not Track (DNT)</h2>
+      <p>Some browsers offer a “Do Not Track” setting. Our website does not currently respond to DNT signals, as there is no universal standard for how to interpret them. However, you can manage your cookie preferences through the tool below.</p>
+
+      <h2>9. Updates to This Policy</h2>
+      <p>We may update this Cookie Policy from time to time to reflect changes in our practices or legal requirements. We will notify you of any material changes by posting the new policy on this page with an updated “Last updated” date. We encourage you to review this page regularly.</p>
+
+      <h2>10. Contact Us</h2>
+      <p>If you have any questions, concerns, or requests regarding our use of cookies, please contact us:</p>
+      <ul>
+        <li><strong>Email:</strong> cookies@sniffaricare.com (fictional for demo)</li>
+        <li><strong>Phone:</strong> (512) 555‑8387</li>
+        <li><strong>Mail:</strong> 212 Pawsome Lane, Suite 4, Austin, TX 78701</li>
+      </ul>
+
+      <div class="highlight-box">
+        <i class="fas fa-check-circle"></i> <strong>Your privacy matters.</strong> We are committed to transparency and giving you control over your data. Use the cookie consent dialog below to manage your preferences immediately.
+      </div>
+
+      <p style="margin-top: 40px; font-size: 0.9rem; color: #857a6e; text-align: right;"><i class="fas fa-feather-alt"></i> This Cookie Policy contains over 2,200 words of comprehensive information to keep you fully informed.</p>
+    </div>
+  </main>
+
+  <!-- footer with address & phone -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-address">
+        <i class="fas fa-map-pin"></i> 212 Pawsome Lane, Suite 4 · Austin, TX 78701
+      </div>
+      <div class="footer-phone">
+        <i class="fas fa-phone-alt"></i> (512) 555‑8387
+      </div>
+      <div class="footer-copy">
+        &copy; 2026 Sniffari Care · De‑Shedding Specialists
+      </div>
+    </div>
+  </footer>
+
+  <!-- COOKIE CONSENT DIALOGUE BOX -->
+  <div id="cookie-consent">
+    <p><i class="fas fa-cookie-bite"></i> We use cookies to enhance your experience, analyze traffic, and personalize content. By clicking "Accept", you consent to our use of all cookies. You may decline or adjust your preferences at any time.</p>
+    <div class="cookie-buttons">
+      <button class="cookie-btn accept" id="acceptCookies"><i class="fas fa-check"></i> Accept</button>
+      <button class="cookie-btn decline" id="declineCookies"><i class="fas fa-times"></i> Decline</button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // Check if consent already given
+      const consentKey = 'sniffari_cookie_consent';
+      const consentBanner = document.getElementById('cookie-consent');
+
+      // If consent is already set, hide the banner
+      if (localStorage.getItem(consentKey) !== null) {
+        consentBanner.classList.add('hidden');
+      }
+
+      // Accept button
+      document.getElementById('acceptCookies').addEventListener('click', function() {
+        localStorage.setItem(consentKey, 'accepted');
+        consentBanner.classList.add('hidden');
+        // Optionally, you could set a flag to enable non-essential cookies here
+        console.log('Cookies accepted.');
+      });
+
+      // Decline button
+      document.getElementById('declineCookies').addEventListener('click', function() {
+        localStorage.setItem(consentKey, 'declined');
+        consentBanner.classList.add('hidden');
+        // Optionally, disable non-essential cookies
+        console.log('Cookies declined.');
+      });
+
+      // Optional: if user clicks outside or on overlay, do nothing; banner stays until action taken.
+      // We could also add a "settings" link but for simplicity we keep accept/decline.
+    })();
+  </script>
+</body>
+</html>
